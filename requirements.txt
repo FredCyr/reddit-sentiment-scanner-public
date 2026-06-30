@@ -1,0 +1,6 @@
+# Date et heure de creation: 2026-06-30 11:45:00 -04:00
+# Objectif: lister les dependances Python minimales du scanner public.
+# Exemple:
+#   pip install -r requirements.txt
+
+psycopg[binary]>=3.1

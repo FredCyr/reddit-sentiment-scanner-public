@@ -1,0 +1,298 @@
+{
+    "ticker_discovery":  {
+                             "mode":  "discover",
+                             "use_watchlist_filter":  false,
+                             "min_ticker_length":  2,
+                             "max_ticker_length":  5,
+                             "prefer_cashtags":  true
+                         },
+    "watchlist":  [
+
+                  ],
+    "telegram":  {
+                     "enabled":  false,
+                     "token_env":  "TELEGRAM_BOT_TOKEN",
+                     "chat_ids":  [
+
+                                  ],
+                     "limit":  100,
+                     "timeout_seconds":  0,
+                     "state_path":  "state/telegram_sentiment_offset_v01.json"
+                 },
+    "discord":  {
+                    "enabled":  false,
+                    "token_env":  "DISCORD_BOT_TOKEN",
+                    "guild_id":  "",
+                    "channel_ids":  [
+
+                                    ],
+                    "channel_names":  {
+
+                                      },
+                    "limit_per_channel":  50
+                },
+    "reddit":  {
+                   "enabled":  true,
+                   "auth_mode":  "oauth",
+                   "client_id_env":  "REDDIT_CLIENT_ID",
+                   "client_secret_env":  "REDDIT_CLIENT_SECRET",
+                   "fallback_to_public_json":  false,
+                   "subreddits":  [
+                                      "stocks",
+                                      "investing",
+                                      "wallstreetbets",
+                                      "StockMarket"
+                                  ],
+                   "listing":  "hot",
+                   "limit_per_subreddit":  25
+               },
+    "reddit_rss":  {
+                       "enabled":  false,
+                       "subreddits":  [
+                                          "stocks",
+                                          "investing",
+                                          "wallstreetbets",
+                                          "StockMarket"
+                                      ],
+                       "listing":  "hot",
+                       "limit_per_subreddit":  25,
+                       "max_subreddits_per_run":  1,
+                       "cursor_state_path":  "state/reddit_rss_cursor_v01.json",
+                       "max_items_total":  40,
+                       "request_sleep_seconds":  1.0,
+                       "rate_limit":  {
+                                          "state_path":  "state/reddit_rss_rate_limit_v01.json",
+                                          "window_seconds":  600,
+                                          "max_requests":  8,
+                                          "safety_remaining":  1,
+                                          "cooldown_seconds_on_429":  600
+                                      }
+                   },
+    "stocktwits":  {
+                       "enabled":  true,
+                       "use_yahoo_trending_symbols":  true,
+                       "use_trending_symbols":  true,
+                       "max_trending_symbols":  30,
+                       "limit_per_symbol":  30,
+                       "excluded_suffixes":  [
+                                                 ".PA",
+                                                 ".TO",
+                                                 ".V",
+                                                 ".L",
+                                                 ".DE",
+                                                 ".F",
+                                                 ".AS",
+                                                 ".BR",
+                                                 ".MI",
+                                                 ".SW",
+                                                 ".HK",
+                                                 ".SS",
+                                                 ".SZ",
+                                                 ".T",
+                                                 ".AX"
+                                             ]
+                   },
+    "yahoo_trending":  {
+                           "enabled":  true,
+                           "region":  "US",
+                           "max_symbols":  30,
+                           "excluded_suffixes":  [
+                                                     "=F",
+                                                     "-USD",
+                                                     "-CAD",
+                                                     "-EUR",
+                                                     "-GBP",
+                                                     "-JPY"
+                                                 ]
+                       },
+    "generic_rss":  {
+                        "enabled":  true,
+                        "max_items_total":  120,
+                        "limit_per_feed":  25,
+                        "request_sleep_seconds":  0.5,
+                        "feeds":  [
+                                      {
+                                          "name":  "cnbc_markets",
+                                          "url":  "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+                                          "limit":  25
+                                      },
+                                      {
+                                          "name":  "prnewswire",
+                                          "url":  "https://www.prnewswire.com/rss/news-releases-list.rss",
+                                          "limit":  25
+                                      },
+                                      {
+                                          "name":  "globenewswire_public_companies",
+                                          "url":  "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies",
+                                          "limit":  30
+                                      },
+                                      {
+                                          "name":  "nasdaq_earnings",
+                                          "url":  "https://www.nasdaq.com/feed/rssoutbound?category=Earnings",
+                                          "limit":  25
+                                      },
+                                      {
+                                          "name":  "nasdaq_stocks",
+                                          "url":  "https://www.nasdaq.com/feed/rssoutbound?category=Stocks",
+                                          "limit":  25
+                                      }
+                                  ]
+                    },
+    "gdelt":  {
+                  "enabled":  false,
+                  "notes":  "Collecteur ajoute, mais laisse desactive par defaut car l\u0027endpoint GDELT timeout depuis cette machine le 2026-05-22.",
+                  "base_url":  "https://api.gdeltproject.org/api/v2/doc/doc",
+                  "timespan":  "24h",
+                  "sort":  "datedesc",
+                  "max_records":  25,
+                  "max_items_total":  40,
+                  "timeout_seconds":  6,
+                  "request_sleep_seconds":  1.0,
+                  "queries":  [
+                                  "stock market earnings NASDAQ",
+                                  "FDA approval biotech stock",
+                                  "contract award guidance raise stock"
+                              ]
+              },
+    "alpaca_news":  {
+                        "enabled":  false,
+                        "key_id_env":  "ALPACA_API_KEY",
+                        "secret_key_env":  "ALPACA_SECRET_KEY",
+                        "url":  "https://data.alpaca.markets/v1beta1/news",
+                        "limit":  50,
+                        "max_items_total":  50,
+                        "sort":  "desc",
+                        "timeout_seconds":  20,
+                        "include_content":  false,
+                        "exclude_contentless":  false,
+                        "symbols":  [
+
+                                    ]
+                    },
+    "scoring":  {
+                    "min_mentions_for_alert":  3,
+                    "alert_score_threshold":  8.0,
+                    "growth_lookback_hours":  24,
+                    "baseline_lookback_days":  7,
+                    "positive_keywords":  [
+                                              "dd",
+                                              "catalyst",
+                                              "earnings beat",
+                                              "short interest",
+                                              "insider buying",
+                                              "fda approval",
+                                              "contract award",
+                                              "guidance raise",
+                                              "short squeeze"
+                                          ],
+                    "catalyst_keywords":  [
+                                              {
+                                                  "term":  "dd",
+                                                  "sentiment_weight":  0.25,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "catalyst",
+                                                  "sentiment_weight":  0.75,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "earnings",
+                                                  "sentiment_weight":  0.25,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "earnings beat",
+                                                  "sentiment_weight":  1.0,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "short interest",
+                                                  "sentiment_weight":  0.35,
+                                                  "risk_weight":  0.5
+                                              },
+                                              {
+                                                  "term":  "insider buying",
+                                                  "sentiment_weight":  1.0,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "fda approval",
+                                                  "sentiment_weight":  1.2,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "contract award",
+                                                  "sentiment_weight":  1.0,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "guidance raise",
+                                                  "sentiment_weight":  1.0,
+                                                  "risk_weight":  0.0
+                                              },
+                                              {
+                                                  "term":  "short squeeze",
+                                                  "sentiment_weight":  0.5,
+                                                  "risk_weight":  1.0
+                                              }
+                                          ]
+                },
+    "volume":  {
+                   "enabled":  true,
+                   "lookback_hours":  12,
+                   "baseline_days":  10,
+                   "price_interval":  "5m",
+                   "include_prepost":  true,
+                   "alert_relative_volume":  2.0
+               },
+    "market_cap":  {
+                       "enabled":  true,
+                       "min_usd":  100000000,
+                       "source":  "stockanalysis",
+                       "excluded_tickers":  [
+                                                "AIQ",
+                                                "BUG",
+                                                "CIBR",
+                                                "DIA",
+                                                "GLD",
+                                                "IMIMF",
+                                                "IWM",
+                                                "QQQ",
+                                                "SQQQ",
+                                                "SPY",
+                                                "TQQQ",
+                                                "USO",
+                                                "XLK",
+                                                "XLE",
+                                                "XLF",
+                                                "XLI",
+                                                "XLU",
+                                                "XLV",
+                                                "XLY"
+                                            ]
+                   },
+    "risk":  {
+                 "small_cap_keywords":  [
+                                            "penny",
+                                            "otc",
+                                            "short squeeze",
+                                            "squeeze",
+                                            "moon",
+                                            "pump"
+                                        ],
+                 "high_risk_keywords":  [
+                                            "guaranteed",
+                                            "100x",
+                                            "no risk",
+                                            "insider",
+                                            "leak",
+                                            "rumor"
+                                        ]
+             },
+    "alerts":  {
+                   "console":  true,
+                   "write_csv":  true,
+                   "csv_path":  "Reports/sentiment_scanner_alerts.csv"
+               }
+}
